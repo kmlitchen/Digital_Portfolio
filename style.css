@@ -159,19 +159,6 @@ h3 {
     margin: 0 auto;
 }
 
-/* map image icon container - emphasized */
-.tile-image-3 {
-    border: 1px solid var(--border-color);
-    width: 60%;
-    height: auto;
-    flex: none;
-    overflow: hidden;
-    border-radius: 6px;
-    border: 0.05rem solid var(--outline-color);
-    margin-bottom: 0rem;
-    background-color: #e6eee9;
-}
-
 /* map image icons */
 .tile-image img {
     display: block;
@@ -186,14 +173,6 @@ h3 {
     width: 100%;
     height: auto;
     /* justify-content: center; */
-    transition: transform 0.3s ease; 
-}
-
-/* map image icons */
-.tile-image-3 img {
-    display: block;
-    width: 100%;
-    height: auto;
     transition: transform 0.3s ease; 
 }
 
@@ -238,9 +217,14 @@ h4 {
     box-shadow: 0 14px 30px rgba(20, 56, 43, 0.16);
     border-color: var(--emphasis-color);
 }
+.emphasized-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(20, 56, 43, 0.16);
+    border-color: var(--emphasis-color);
+}
 
 /* emphasize images on hover */
-.tile:hover .tile-image img {
+.emphasized-tile:hover .tile-image-2 img {
     filter: brightness(0.94);
 }
 

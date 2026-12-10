@@ -73,13 +73,13 @@ header p {
     margin: 0; 
 }
 
-/****** Section Content: ******/
+/****** Main Section Content: ******/
 
 /* each section container */
 section {
     padding-left: 1rem;
     padding-right: 1rem;
-    justify-content: center;
+    /* justify-content: center; */
 }
 
 /* h3 tag for section headers */
@@ -133,7 +133,6 @@ h3 {
 
 /* map image icon container */
 .tile-image {
-    border: 1px solid var(--border-color);
     width: 100%;
     height: auto;
     flex: none;
@@ -146,7 +145,6 @@ h3 {
 
 /* map image icon container - emphasized */
 .tile-image-2 {
-    border: 1px solid var(--border-color);
     width: 100%;
     height: auto;
     flex: none;
@@ -172,7 +170,6 @@ h3 {
     display: block;
     width: 100%;
     height: auto;
-    /* justify-content: center; */
     transition: transform 0.3s ease; 
 }
 
@@ -197,6 +194,7 @@ h4 {
 .emphasize {
     font-size: 0.95rem;
     font-weight: 500;
+    margin: 0;
 }
 
 .tile-content p {
@@ -228,10 +226,95 @@ h4 {
     filter: brightness(0.94);
 }
 
-footer {
-    text-align: center;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border-color);
-    font-size: 0.85rem;
-    color: var(--text-muted);
+/****** Footer: ******/
+
+footer { 
+    grid-template-columns: 1fr;
+    display: grid; 
+    align-items: center; 
+    width: auto;
+    background: var(--header-color); 
+    border: 2px solid var(--outline-color); 
+    border-radius: 18px; 
+    padding: 2rem; 
+    margin-bottom: 1.25rem; 
+    }
+
+.footer-1 { 
+    display: grid; 
+    grid-template-columns: minmax(150px, 0.25fr) 1fr;
+    height:auto;
+    gap: 3rem;
+    /* align-items: center;  */
+    background: var(--header-color);  
+    margin-bottom: 1.25rem; 
+    padding-left: 1rem;
+    padding-right: 3rem;
+    }
+
+.footer-image {
+    grid-column: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 7;
+    flex:  0 0 200px;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 0.05rem solid var(--outline-color);
+    margin-bottom: 0rem;
+    background-color: #e6eee9;
+    transition: transform 0.3s ease;
+}
+
+.footer-image img {
+    grid-column: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease; 
+}
+
+.footer-2 { 
+    display: grid; 
+    /* grid-template-columns: minmax(150px, 0.25fr) 1fr; */
+    gap: 0.2rem 3rem;
+    /* gap: 0.2rem; */
+    background: var(--header-color);  
+    margin: 0; 
+    padding-left: 1rem;
+    padding-right: 3rem;
+    text-align: left;
+    justify-items: start;
+    box-sizing: border-box;
+    max-width: none;    
+    width: 100%;
+}
+
+.footer-2 h4,
+.footer-2 p {
+    /* grid-column: 2; */
+    margin: 0; 
+    text-align: left;
+}
+
+.footer-2 p.emphasize {
+  margin-top: 0.75rem; /* Adds space before each degree */
+}
+
+/* Optional: removes the extra top margin on the very first degree right below <h4> */
+.footer-2 h4 + p.emphasize {
+  margin-top: 0;
+}
+
+@media (max-width: 570px) {
+  .footer-1 {
+    grid-template-columns: 1fr; /* Stacks into a single full-width column */
+    height: auto; /* Lets the footer grow naturally with stacked content */
+  }
+
+  .footer-image {
+    height: 250px; /* Gives the stacked image a clean, fixed banner height */
+  }
 }
